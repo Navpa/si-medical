@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MediStock — Pharmacy Inventory Management (Frontend)
 
-## Getting Started
+Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Shadcn UI (Base UI) · TanStack Query & Table · React Hook Form + Zod · Zustand · Recharts · Sonner.
 
-First, run the development server:
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local   # then adjust values
+npm install
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_API_URL` | `http://localhost:5000/api/v1` | Base URL of the Node.js backend |
+| `NEXT_PUBLIC_USE_MOCKS` | `true` | `true` serves in-memory mock data; set `false` to call the real API |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Demo logins in mock mode (password `Password@123`): `admin@medistock.app`, `pharmacist@medistock.app`, `staff@medistock.app`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Scripts
 
-## Learn More
+`npm run dev` · `npm run build` · `npm start` · `npm run lint` · `npx tsc --noEmit`
 
-To learn more about Next.js, take a look at the following resources:
+## Architecture
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `src/app` — routes only (thin server components). `(auth)` and `(dashboard)` route groups.
+- `src/features/<module>` — client feature components and React Query hooks per module.
+- `src/services` — one service per domain. Each file documents its REST contract and exports either the Axios implementation or the mock (`src/services/mocks`) based on `NEXT_PUBLIC_USE_MOCKS`. UI never imports mock data directly.
+- `src/components` — `ui` (Shadcn primitives), `common`, `tables` (reusable DataTable), `forms`, `charts`, `dialogs`, `layout`.
+- `src/lib` — Axios client + interceptors, Zod schemas, constants (navigation, permissions, query keys), utilities (formatting, FEFO/expiry, GST invoice math, CSV/Excel export).
+- `src/store` — Zustand stores (auth, UI, POS cart).
+- `src/proxy.ts` — optimistic redirect for signed-out users (Next 16 "proxy", formerly middleware).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Security note
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Route protection and role-based navigation in this frontend are UX only. The backend **must** authenticate every request and enforce role permissions, stock/batch validation, pricing and totals server-side.

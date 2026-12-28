@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,57892,a=>{"use strict";var b=a.i(43476),c=a.i(74605);a.s(["default",0,function({error:a,retry:d}){let e=a instanceof Error&&a.message?a.message:"An unexpected error occurred.";return(0,b.jsx)(c.D,{message:e,onRetry:d})}])}]);

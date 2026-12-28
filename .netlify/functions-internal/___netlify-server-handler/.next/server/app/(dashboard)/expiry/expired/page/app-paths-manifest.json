@@ -1,0 +1,3 @@
+{
+  "/(dashboard)/expiry/expired/page": "app/(dashboard)/expiry/expired/page.js"
+}

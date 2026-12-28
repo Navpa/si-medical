@@ -1,0 +1,3 @@
+{
+  "/(dashboard)/roles-permissions/page": "app/(dashboard)/roles-permissions/page.js"
+}

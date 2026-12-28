@@ -1,0 +1,3 @@
+module.exports=[77504,a=>{"use strict";var b=a.i(87924),c=a.i(14574),d=a.i(55181);a.s(["f",0,function({customer:a,onOpenChange:e}){return(0,b.jsx)(c.N,{open:null!==a,onOpenChange:e,children:(0,b.jsxs)(c.d,{className:"max-h-[90vh] overflow-y-auto sm:max-w-2xl",children:[(0,b.jsxs)(c.s,{children:[(0,b.jsx)(c.F,{children:"Edit customer"}),(0,b.jsx)(c.C,{children:"Update contact and address details."})]}),a&&(0,b.jsx)(d.f,{customer:a,onSaved:()=>e(!1),onCancel:()=>e(!1)},a.id)]})})}])}];
+
+//# sourceMappingURL=src_features_customers_customer-form-dialog_tsx_1_cvqyimqh0ca._.js.map

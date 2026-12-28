@@ -1,0 +1,3 @@
+{
+  "/(dashboard)/expiry/near-expiry/page": "app/(dashboard)/expiry/near-expiry/page.js"
+}

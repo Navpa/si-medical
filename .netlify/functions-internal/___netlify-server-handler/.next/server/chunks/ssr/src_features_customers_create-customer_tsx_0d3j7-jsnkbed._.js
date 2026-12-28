@@ -1,0 +1,3 @@
+module.exports=[51998,a=>{"use strict";var b=a.i(87924),c=a.i(50944),d=a.i(60538),e=a.i(55181);a.s(["CreateCustomer",0,function(){let a=(0,c.useRouter)();return(0,b.jsx)(d.f,{title:"Customer details",description:"Phone number must be unique; it is used to find customers at billing.",children:(0,b.jsx)(e.f,{onSaved:b=>a.push(`/customers/${b.id}`)})})}])}];
+
+//# sourceMappingURL=src_features_customers_create-customer_tsx_0d3j7-jsnkbed._.js.map

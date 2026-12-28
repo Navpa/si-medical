@@ -1,0 +1,3 @@
+{
+  "/(dashboard)/inventory/stock-adjustment/page": "app/(dashboard)/inventory/stock-adjustment/page.js"
+}
